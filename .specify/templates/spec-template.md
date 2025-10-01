@@ -1,116 +1,196 @@
-# Feature Specification: [FEATURE NAME]
+# Spécification Technique - [COMPONENT_NAME]
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
-**Input**: User description: "$ARGUMENTS"
+**Version:** [X.Y.Z]  
+**Date:** [DATE]  
+**Auteur:** [AUTHOR]
 
-## Execution Flow (main)
+## Vue d'Ensemble
+
+### Description
+[Description générale du composant/module/feature]
+
+### Objectifs
+- [Objectif principal 1]
+- [Objectif principal 2]
+
+### Principe(s) Constitutionnel(s) Concerné(s)
+[Référence aux principes de la constitution - ex: Principe 1, 3, 7]
+
+## Scope et Périmètre
+
+### Dans le Scope
+- [Élément 1]
+- [Élément 2]
+
+### Hors Scope
+- [Élément 1]
+- [Élément 2]
+
+### Dépendances
+- [Dépendance externe 1]
+- [Dépendance interne 1]
+
+## Architecture et Design
+
+### Diagramme d'Architecture
+[Diagramme ou description textuelle de l'architecture]
+
+### Interfaces et Types TypeScript
+
+```typescript
+// Interfaces principales
+interface [InterfaceName] {
+  // Propriétés avec types stricts
+}
 ```
-1. Parse user description from Input
-   → If empty: ERROR "No feature description provided"
-2. Extract key concepts from description
-   → Identify: actors, actions, data, constraints
-3. For each unclear aspect:
-   → Mark with [NEEDS CLARIFICATION: specific question]
-4. Fill User Scenarios & Testing section
-   → If no clear user flow: ERROR "Cannot determine user scenarios"
-5. Generate Functional Requirements
-   → Each requirement must be testable
-   → Mark ambiguous requirements
-6. Identify Key Entities (if data involved)
-7. Run Review Checklist
-   → If any [NEEDS CLARIFICATION]: WARN "Spec has uncertainties"
-   → If implementation details found: ERROR "Remove tech details"
-8. Return: SUCCESS (spec ready for planning)
+
+### Flux de Données
+1. [Étape 1 du flux]
+2. [Étape 2 du flux]
+3. [Étape 3 du flux]
+
+## Spécifications Détaillées
+
+### Modèle de Données
+
+#### Structure
+[Description de la structure de données]
+
+#### Validation
+- [Règle de validation 1]
+- [Règle de validation 2]
+
+### Logique Métier
+
+#### Algorithmes
+[Description des algorithmes principaux avec justification scientifique si applicable]
+
+**Complexité:** O([complexité])  
+**Performance Cible:** [< 2s pour génération, etc.]
+
+#### Règles de Calcul
+- [Règle 1]
+- [Règle 2]
+
+### API et Endpoints (si applicable)
+
+#### Endpoint: [NOM]
+- **Méthode:** [GET/POST/PUT/DELETE]
+- **URL:** `/api/[path]`
+- **Body:**
+  ```json
+  {
+    "field": "value"
+  }
+  ```
+- **Response:**
+  ```json
+  {
+    "result": "data"
+  }
+  ```
+- **Codes d'Erreur:**
+  - 400: [Description]
+  - 401: [Description]
+  - 500: [Description]
+
+## Considérations Spécifiques aux Principes
+
+### Personnalisation (Principe 1)
+[Comment ce composant contribue à la personnalisation? Quels critères impacte-t-il?]
+
+### Gamification (Principe 2)
+[Intégration avec le système RPG si applicable]
+
+### Sécurité Physiologique (Principe 3)
+[Mesures de sécurité, validations, garde-fous implémentés]
+
+### UX Mobile (Principe 4)
+- **Design Mobile-First:** [Description]
+- **Accessibilité:** [Mesures WCAG 2.1 AA]
+- **Navigation:** [Nombre de taps pour accès]
+
+### Extensibilité (Principe 5)
+[Comment ajouter de nouvelles données/règles sans modifier le code?]
+
+### Performance (Principe 6)
+- **Temps de Réponse:** [Cible]
+- **Optimisations:** [Liste des optimisations]
+- **Caching:** [Stratégie de cache]
+
+### Tests et Qualité (Principe 7)
+[Stratégie de tests pour ce composant]
+
+## Cas d'Usage et Exemples
+
+### Cas d'Usage 1: [NOM]
+**Scénario:** [Description]  
+**Entrée:**
+```
+[Données d'entrée]
+```
+**Sortie Attendue:**
+```
+[Données de sortie]
 ```
 
----
+### Cas d'Usage 2: [NOM]
+[Répéter la structure]
 
-## ⚡ Quick Guidelines
-- ✅ Focus on WHAT users need and WHY
-- ❌ Avoid HOW to implement (no tech stack, APIs, code structure)
-- 👥 Written for business stakeholders, not developers
+## Gestion des Erreurs
 
-### Section Requirements
-- **Mandatory sections**: Must be completed for every feature
-- **Optional sections**: Include only when relevant to the feature
-- When a section doesn't apply, remove it entirely (don't leave as "N/A")
+### Erreurs Possibles
+| Code | Description | Handling |
+|------|-------------|----------|
+| [ERR_CODE] | [Description] | [Action] |
 
-### For AI Generation
-When creating this spec from a user prompt:
-1. **Mark all ambiguities**: Use [NEEDS CLARIFICATION: specific question] for any assumption you'd need to make
-2. **Don't guess**: If the prompt doesn't specify something (e.g., "login system" without auth method), mark it
-3. **Think like a tester**: Every vague requirement should fail the "testable and unambiguous" checklist item
-4. **Common underspecified areas**:
-   - User types and permissions
-   - Data retention/deletion policies  
-   - Performance targets and scale
-   - Error handling behaviors
-   - Integration requirements
-   - Security/compliance needs
+### Logging
+- **Niveau:** [DEBUG/INFO/WARN/ERROR]
+- **Format:** [Format de log]
 
----
+## Tests
 
-## User Scenarios & Testing *(mandatory)*
+### Tests Unitaires Requis
+- [ ] [Test 1: Description]
+- [ ] [Test 2: Description]
 
-### Primary User Story
-[Describe the main user journey in plain language]
+### Tests d'Intégration Requis
+- [ ] [Test 1: Description]
+- [ ] [Test 2: Description]
 
-### Acceptance Scenarios
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+### Tests de Performance
+- [ ] [Métrique 1] < [Valeur cible]
+- [ ] [Métrique 2] < [Valeur cible]
 
-### Edge Cases
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+### Couverture de Code Cible
+**Minimum:** 80% pour logique métier critique
 
-## Requirements *(mandatory)*
+## Documentation
 
-### Functional Requirements
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+### Documentation Inline
+- [ ] Commentaires JSDoc pour fonctions publiques
+- [ ] Documentation d'algorithmes complexes
 
-*Example of marking unclear requirements:*
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+### Documentation Externe
+- [ ] README du module
+- [ ] Guide d'utilisation si applicable
 
-### Key Entities *(include if feature involves data)*
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+## Changelog et Versioning
 
----
+### Version [X.Y.Z] - [DATE]
+- [Changement 1]
+- [Changement 2]
 
-## Review & Acceptance Checklist
-*GATE: Automated checks run during main() execution*
+## Références
 
-### Content Quality
-- [ ] No implementation details (languages, frameworks, APIs)
-- [ ] Focused on user value and business needs
-- [ ] Written for non-technical stakeholders
-- [ ] All mandatory sections completed
+### Scientifiques (si applicable)
+- [Référence 1]
+- [Référence 2]
 
-### Requirement Completeness
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous  
-- [ ] Success criteria are measurable
-- [ ] Scope is clearly bounded
-- [ ] Dependencies and assumptions identified
+### Techniques
+- [Documentation technique 1]
+- [Documentation technique 2]
 
 ---
 
-## Execution Status
-*Updated by main() during processing*
-
-- [ ] User description parsed
-- [ ] Key concepts extracted
-- [ ] Ambiguities marked
-- [ ] User scenarios defined
-- [ ] Requirements generated
-- [ ] Entities identified
-- [ ] Review checklist passed
-
----
+*Spécification conforme à la Constitution RugbyPrep3 v1.0.0*

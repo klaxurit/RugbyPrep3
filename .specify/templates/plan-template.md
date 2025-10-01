@@ -1,219 +1,121 @@
+# Plan de Développement - [FEATURE_NAME]
 
-# Implementation Plan: [FEATURE]
+**Date de Création:** [DATE]  
+**Responsable:** [OWNER]  
+**Statut:** [Draft/En Cours/Terminé]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+## Contexte et Objectifs
 
-## Execution Flow (/plan command scope)
-```
-1. Load feature spec from Input path
-   → If not found: ERROR "No feature spec at {path}"
-2. Fill Technical Context (scan for NEEDS CLARIFICATION)
-   → Detect Project Type from file system structure or context (web=frontend+backend, mobile=app+api)
-   → Set Structure Decision based on project type
-3. Fill the Constitution Check section based on the content of the constitution document.
-4. Evaluate Constitution Check section below
-   → If violations exist: Document in Complexity Tracking
-   → If no justification possible: ERROR "Simplify approach first"
-   → Update Progress Tracking: Initial Constitution Check
-5. Execute Phase 0 → research.md
-   → If NEEDS CLARIFICATION remain: ERROR "Resolve unknowns"
-6. Execute Phase 1 → contracts, data-model.md, quickstart.md, agent-specific template file (e.g., `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, `GEMINI.md` for Gemini CLI, `QWEN.md` for Qwen Code or `AGENTS.md` for opencode).
-7. Re-evaluate Constitution Check section
-   → If new violations: Refactor design, return to Phase 1
-   → Update Progress Tracking: Post-Design Constitution Check
-8. Plan Phase 2 → Describe task generation approach (DO NOT create tasks.md)
-9. STOP - Ready for /tasks command
-```
+### Problème à Résoudre
+[Description du problème ou besoin utilisateur]
 
-**IMPORTANT**: The /plan command STOPS at step 7. Phases 2-4 are executed by other commands:
-- Phase 2: /tasks command creates tasks.md
-- Phase 3-4: Implementation execution (manual or via tools)
+### Objectifs
+- [Objectif 1]
+- [Objectif 2]
+- [Objectif 3]
 
-## Summary
-[Extract from feature spec: primary requirement + technical approach from research]
+## Constitution Check ✓
 
-## Technical Context
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+Avant de procéder, vérifier la conformité avec les principes constitutionnels:
 
-## Constitution Check
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+- [ ] **Principe 1 - Excellence de la Personnalisation:** Cette fonctionnalité améliore-t-elle la personnalisation de manière mesurable?
+- [ ] **Principe 2 - Gamification Cohérente:** Le système RPG reste-t-il aligné avec la progression réelle?
+- [ ] **Principe 3 - Sécurité Physiologique:** Aucun risque de génération de programmes dangereux?
+- [ ] **Principe 4 - Mobile-First:** L'UX mobile est-elle optimale? Accessibilité WCAG 2.1 AA respectée?
+- [ ] **Principe 5 - Architecture Modulaire:** L'implémentation est-elle extensible et découplée?
+- [ ] **Principe 6 - Performance:** L'impact sur les temps de réponse est-il acceptable (<2s)?
+- [ ] **Principe 7 - Qualité du Code:** Tests automatisés et documentation prévus?
 
-[Gates determined based on constitution file]
+**Principe(s) Principal(aux) Concerné(s):** [Numéros des principes]
 
-## Project Structure
+## Architecture Technique
 
-### Documentation (this feature)
-```
-specs/[###-feature]/
-├── plan.md              # This file (/plan command output)
-├── research.md          # Phase 0 output (/plan command)
-├── data-model.md        # Phase 1 output (/plan command)
-├── quickstart.md        # Phase 1 output (/plan command)
-├── contracts/           # Phase 1 output (/plan command)
-└── tasks.md             # Phase 2 output (/tasks command - NOT created by /plan)
-```
+### Technologies et Stack
+[Technologies utilisées, frameworks, bibliothèques]
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
-```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+### Composants Impactés
+- [Composant 1]
+- [Composant 2]
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+### Flux de Données
+[Description ou diagramme du flux de données]
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+## Spécifications Fonctionnelles
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+### User Stories
+1. **US1:** En tant que [type utilisateur], je veux [action] afin de [bénéfice]
+   - Critères d'acceptation:
+     - [ ] [Critère 1]
+     - [ ] [Critère 2]
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
+### Cas Limites et Edge Cases
+- [Cas limite 1]
+- [Cas limite 2]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
-```
+## Implémentation
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+### Étapes de Développement
+1. [Étape 1]
+2. [Étape 2]
+3. [Étape 3]
 
-## Phase 0: Outline & Research
-1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task
-   - For each dependency → best practices task
-   - For each integration → patterns task
+### Dépendances
+- [Dépendance 1]
+- [Dépendance 2]
 
-2. **Generate and dispatch research agents**:
-   ```
-   For each unknown in Technical Context:
-     Task: "Research {unknown} for {feature context}"
-   For each technology choice:
-     Task: "Find best practices for {tech} in {domain}"
-   ```
+### Considérations de Sécurité
+[Aspects sécurité à prendre en compte]
 
-3. **Consolidate findings** in `research.md` using format:
-   - Decision: [what was chosen]
-   - Rationale: [why chosen]
-   - Alternatives considered: [what else evaluated]
+## Tests et Validation
 
-**Output**: research.md with all NEEDS CLARIFICATION resolved
+### Tests Unitaires
+- [ ] [Scénario de test 1]
+- [ ] [Scénario de test 2]
 
-## Phase 1: Design & Contracts
-*Prerequisites: research.md complete*
+### Tests d'Intégration
+- [ ] [Scénario d'intégration 1]
+- [ ] [Scénario d'intégration 2]
 
-1. **Extract entities from feature spec** → `data-model.md`:
-   - Entity name, fields, relationships
-   - Validation rules from requirements
-   - State transitions if applicable
+### Tests de Performance
+- [ ] Génération de programme < 2s
+- [ ] Interface fluide sur mobile
+- [ ] [Autres métriques]
 
-2. **Generate API contracts** from functional requirements:
-   - For each user action → endpoint
-   - Use standard REST/GraphQL patterns
-   - Output OpenAPI/GraphQL schema to `/contracts/`
+### Tests d'Accessibilité
+- [ ] Contraste WCAG 2.1 AA vérifié
+- [ ] Navigation clavier fonctionnelle
+- [ ] Lecteur d'écran compatible
 
-3. **Generate contract tests** from contracts:
-   - One test file per endpoint
-   - Assert request/response schemas
-   - Tests must fail (no implementation yet)
+## Documentation
 
-4. **Extract test scenarios** from user stories:
-   - Each story → integration test scenario
-   - Quickstart test = story validation steps
+### Documentation Utilisateur
+- [ ] Guide d'utilisation de la fonctionnalité
+- [ ] Mise à jour du README si nécessaire
 
-5. **Update agent file incrementally** (O(1) operation):
-   - Run `.specify/scripts/bash/update-agent-context.sh cursor`
-     **IMPORTANT**: Execute it exactly as specified above. Do not add or remove any arguments.
-   - If exists: Add only NEW tech from current plan
-   - Preserve manual additions between markers
-   - Update recent changes (keep last 3)
-   - Keep under 150 lines for token efficiency
-   - Output to repository root
+### Documentation Technique
+- [ ] Documentation des algorithmes métier
+- [ ] Documentation API si applicable
+- [ ] Commentaires de code pour logique complexe
 
-**Output**: data-model.md, /contracts/*, failing tests, quickstart.md, agent-specific file
+## Risques et Mitigation
 
-## Phase 2: Task Planning Approach
-*This section describes what the /tasks command will do - DO NOT execute during /plan*
+| Risque | Impact | Probabilité | Mitigation |
+|--------|--------|-------------|------------|
+| [Risque 1] | [H/M/L] | [H/M/L] | [Stratégie] |
+| [Risque 2] | [H/M/L] | [H/M/L] | [Stratégie] |
 
-**Task Generation Strategy**:
-- Load `.specify/templates/tasks-template.md` as base
-- Generate tasks from Phase 1 design docs (contracts, data model, quickstart)
-- Each contract → contract test task [P]
-- Each entity → model creation task [P] 
-- Each user story → integration test task
-- Implementation tasks to make tests pass
+## Timeline
 
-**Ordering Strategy**:
-- TDD order: Tests before implementation 
-- Dependency order: Models before services before UI
-- Mark [P] for parallel execution (independent files)
+- **Début:** [Date]
+- **Fin Estimée:** [Date]
+- **Milestones:**
+  - [Date] - [Milestone 1]
+  - [Date] - [Milestone 2]
 
-**Estimated Output**: 25-30 numbered, ordered tasks in tasks.md
+## Notes et Décisions
 
-**IMPORTANT**: This phase is executed by the /tasks command, NOT by /plan
-
-## Phase 3+: Future Implementation
-*These phases are beyond the scope of the /plan command*
-
-**Phase 3**: Task execution (/tasks command creates tasks.md)  
-**Phase 4**: Implementation (execute tasks.md following constitutional principles)  
-**Phase 5**: Validation (run tests, execute quickstart.md, performance validation)
-
-## Complexity Tracking
-*Fill ONLY if Constitution Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
-
-
-## Progress Tracking
-*This checklist is updated during execution flow*
-
-**Phase Status**:
-- [ ] Phase 0: Research complete (/plan command)
-- [ ] Phase 1: Design complete (/plan command)
-- [ ] Phase 2: Task planning complete (/plan command - describe approach only)
-- [ ] Phase 3: Tasks generated (/tasks command)
-- [ ] Phase 4: Implementation complete
-- [ ] Phase 5: Validation passed
-
-**Gate Status**:
-- [ ] Initial Constitution Check: PASS
-- [ ] Post-Design Constitution Check: PASS
-- [ ] All NEEDS CLARIFICATION resolved
-- [ ] Complexity deviations documented
+[Notes additionnelles, décisions techniques prises durant le développement]
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+
+*Template basé sur la Constitution RugbyPrep3 v1.0.0*

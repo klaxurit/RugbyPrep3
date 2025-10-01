@@ -1,127 +1,182 @@
-# Tasks: [FEATURE NAME]
+# Tâches - [FEATURE/SPRINT_NAME]
 
-**Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), research.md, data-model.md, contracts/
+**Période:** [DATE_DÉBUT] - [DATE_FIN]  
+**Sprint/Itération:** [NUMÉRO]  
+**Responsable:** [NOM]
 
-## Execution Flow (main)
-```
-1. Load plan.md from feature directory
-   → If not found: ERROR "No implementation plan found"
-   → Extract: tech stack, libraries, structure
-2. Load optional design documents:
-   → data-model.md: Extract entities → model tasks
-   → contracts/: Each file → contract test task
-   → research.md: Extract decisions → setup tasks
-3. Generate tasks by category:
-   → Setup: project init, dependencies, linting
-   → Tests: contract tests, integration tests
-   → Core: models, services, CLI commands
-   → Integration: DB, middleware, logging
-   → Polish: unit tests, performance, docs
-4. Apply task rules:
-   → Different files = mark [P] for parallel
-   → Same file = sequential (no [P])
-   → Tests before implementation (TDD)
-5. Number tasks sequentially (T001, T002...)
-6. Generate dependency graph
-7. Create parallel execution examples
-8. Validate task completeness:
-   → All contracts have tests?
-   → All entities have models?
-   → All endpoints implemented?
-9. Return: SUCCESS (tasks ready for execution)
-```
+## Vue d'Ensemble
 
-## Format: `[ID] [P?] Description`
-- **[P]**: Can run in parallel (different files, no dependencies)
-- Include exact file paths in descriptions
+### Objectif du Sprint
+[Description de l'objectif principal de ce sprint/ensemble de tâches]
 
-## Path Conventions
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+### Principe(s) Constitutionnel(s) Prioritaire(s)
+[Liste des principes particulièrement concernés par ce sprint]
 
-## Phase 3.1: Setup
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+---
 
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
-**CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+## Tâches par Catégorie
 
-## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+### 🎯 Personnalisation (Principe 1)
+Tâches liées à l'amélioration de la personnalisation des programmes
 
-## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+- [ ] **[TASK-001]** [Titre de la tâche]
+  - **Description:** [Description détaillée]
+  - **Critère(s) de profil impacté(s):** [Ex: Niveau de ligue, Poste, etc.]
+  - **Impact mesurable:** [Comment vérifier l'impact?]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
 
-## Phase 3.5: Polish
-- [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
-- [ ] T020 Performance tests (<200ms)
-- [ ] T021 [P] Update docs/api.md
-- [ ] T022 Remove duplication
-- [ ] T023 Run manual-testing.md
+### 🎮 Gamification (Principe 2)
+Tâches liées au système RPG et à la motivation utilisateur
 
-## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+- [ ] **[TASK-002]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Attribut(s) RPG concerné(s):** [Ex: Force, Vitesse, etc.]
+  - **Cohérence avec progression réelle:** [Comment garantir la cohérence?]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
 
-## Parallel Example
-```
-# Launch T004-T007 together:
-Task: "Contract test POST /api/users in tests/contract/test_users_post.py"
-Task: "Contract test GET /api/users/{id} in tests/contract/test_users_get.py"
-Task: "Integration test registration in tests/integration/test_registration.py"
-Task: "Integration test auth in tests/integration/test_auth.py"
-```
+### 🏥 Sécurité Physiologique (Principe 3)
+Tâches liées à la fiabilité et sécurité des programmes
 
-## Notes
-- [P] tasks = different files, no dependencies
-- Verify tests fail before implementing
-- Commit after each task
-- Avoid: vague tasks, same file conflicts
+- [ ] **[TASK-003]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Risque adressé:** [Quel risque physiologique est mitigé?]
+  - **Validation scientifique:** [Référence ou expert consulté]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
 
-## Task Generation Rules
-*Applied during main() execution*
+### 📱 UX Mobile et Accessibilité (Principe 4)
+Tâches liées à l'interface utilisateur et l'expérience mobile
 
-1. **From Contracts**:
-   - Each contract file → contract test task [P]
-   - Each endpoint → implementation task
-   
-2. **From Data Model**:
-   - Each entity → model creation task [P]
-   - Relationships → service layer tasks
-   
-3. **From User Stories**:
-   - Each story → integration test [P]
-   - Quickstart scenarios → validation tasks
+- [ ] **[TASK-004]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Écran(s) concerné(s):** [Nom des écrans]
+  - **Critères WCAG:** [Quels critères sont adressés?]
+  - **Device testing:** [Sur quels appareils tester?]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
 
-4. **Ordering**:
-   - Setup → Tests → Models → Services → Endpoints → Polish
-   - Dependencies block parallel execution
+### 🏗️ Architecture et Extensibilité (Principe 5)
+Tâches liées à l'architecture technique et la modularité
 
-## Validation Checklist
-*GATE: Checked by main() before returning*
+- [ ] **[TASK-005]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Module(s) impacté(s):** [Liste des modules]
+  - **Extensibilité ajoutée:** [Qu'est-ce qui devient plus facile à étendre?]
+  - **Impact sur contenu éditable:** [La base d'exercices reste-t-elle facilement éditable?]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
 
-- [ ] All contracts have corresponding tests
-- [ ] All entities have model tasks
-- [ ] All tests come before implementation
-- [ ] Parallel tasks truly independent
-- [ ] Each task specifies exact file path
-- [ ] No task modifies same file as another [P] task
+### ⚡ Performance (Principe 6)
+Tâches liées à l'optimisation et la réactivité
+
+- [ ] **[TASK-006]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Métrique cible:** [Ex: Temps de génération < 2s]
+  - **Mesure actuelle:** [Performance actuelle]
+  - **Optimisation proposée:** [Technique d'optimisation]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
+
+### 🧪 Tests et Documentation (Principe 7)
+Tâches liées aux tests, documentation et maintenabilité
+
+- [ ] **[TASK-007]** [Titre de la tâche]
+  - **Description:** [Description]
+  - **Type:** [Test unitaire/intégration/documentation]
+  - **Composant testé:** [Nom du composant]
+  - **Couverture cible:** [% si applicable]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
+
+---
+
+## Tâches Transversales
+
+### Infrastructure et DevOps
+- [ ] **[TASK-INF-001]** [Titre]
+  - **Description:** [Description]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
+
+### Bugs et Corrections
+- [ ] **[TASK-BUG-001]** [Titre]
+  - **Description:** [Description]
+  - **Sévérité:** [Critique/Haute/Moyenne/Basse]
+  - **Principe(s) violé(s):** [Si applicable]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
+
+### Recherche et Exploration
+- [ ] **[TASK-RES-001]** [Titre]
+  - **Description:** [Description]
+  - **Question(s) à répondre:** [Questions]
+  - **Livrables:** [Ce qui est attendu]
+  - **Estimation:** [temps]
+  - **Priorité:** [P0/P1/P2]
+  - **Statut:** [Todo/En Cours/Bloqué/Terminé]
+
+---
+
+## Métriques de Sprint
+
+### Vélocité
+- **Tâches planifiées:** [nombre]
+- **Tâches complétées:** [nombre]
+- **Points d'effort:** [nombre]
+
+### Conformité Constitutionnelle
+- [ ] Tous les PRs ont passé le Constitution Check
+- [ ] Couverture de tests ≥ 80% maintenue sur logique métier
+- [ ] Aucune régression de performance (<2s génération)
+- [ ] Accessibilité WCAG 2.1 AA vérifiée
+
+### Blocages et Risques
+| Blocage | Impact | Mitigation | Responsable |
+|---------|--------|------------|-------------|
+| [Description] | [H/M/L] | [Action] | [Nom] |
+
+---
+
+## Rétrospective (Post-Sprint)
+
+### Ce qui a bien fonctionné
+- [Point positif 1]
+- [Point positif 2]
+
+### Ce qui peut être amélioré
+- [Point d'amélioration 1]
+- [Point d'amélioration 2]
+
+### Actions à prendre
+- [ ] [Action 1]
+- [ ] [Action 2]
+
+---
+
+## Légende des Priorités
+
+- **P0 - Critique:** Bloque le développement ou viole un principe constitutionnel
+- **P1 - Haute:** Important pour l'objectif du sprint, forte valeur utilisateur
+- **P2 - Normale:** Amélioration souhaitable, peut être reportée
+
+## Légende des Statuts
+
+- **Todo:** Pas encore commencé
+- **En Cours:** Travail actif en cours
+- **Bloqué:** Attend une dépendance ou décision
+- **Terminé:** Complété, testé et validé
+
+---
+
+*Template conforme à la Constitution RugbyPrep3 v1.0.0*
