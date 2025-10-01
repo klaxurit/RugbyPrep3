@@ -1,0 +1,163 @@
+name: CI/CD Pipeline - RugbyPrep3
+
+# Déclenchement sur push et pull request
+on:
+  push:
+    branches: ['main', 'master', 'develop', '001-construire-rugbyprep3-une']
+  pull_request:
+    branches: ['main', 'master', 'develop']
+
+# Annuler les runs précédents sur le même PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # JOB 1: Linting (ESLint + TypeScript)
+  # ============================================================================
+  lint:
+    name: 🔍 Lint & Type Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: 📥 Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: 🔍 Run ESLint
+        run: npm run lint
+
+      - name: 🔍 Run TypeScript type check
+        run: npm run typecheck
+
+      - name: 🎨 Check Prettier formatting
+        run: npm run format:check
+
+  # ============================================================================
+  # JOB 2: Tests Unitaires (Jest + Coverage)
+  # ============================================================================
+  test:
+    name: 🧪 Unit Tests & Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: 📥 Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: 🧪 Run tests with coverage
+        run: npm run test:coverage
+
+      - name: 📊 Upload coverage to Codecov (optionnel)
+        if: github.event_name == 'pull_request'
+        uses: codecov/codecov-action@v4
+        continue-on-error: true
+        with:
+          files: ./coverage/coverage-final.json
+          flags: unittests
+          name: rugbyprep3-coverage
+
+      # Quality Gate: Fail si couverture < 80% (à réactiver après Sprint 0)
+      # - name: 📊 Check coverage threshold
+      #   run: |
+      #     COVERAGE=$(node -p "const data = require('./coverage/coverage-summary.json'); Math.min(...Object.values(data.total).map(x => x.pct))")
+      #     echo "Coverage: $COVERAGE%"
+      #     if (( $(echo "$COVERAGE < 80" | bc -l) )); then
+      #       echo "❌ Coverage $COVERAGE% is below 80% threshold"
+      #       exit 1
+      #     fi
+
+  # ============================================================================
+  # JOB 3: Build (Expo)
+  # ============================================================================
+  build:
+    name: 🏗️ Build Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: 📥 Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: 🔧 Setup Expo
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: npm
+
+      # Vérifier que l'app compile (sans créer de build complet)
+      - name: 🏗️ Verify app compiles
+        run: npx expo export --platform all --output-dir dist --clear
+        continue-on-error: false
+
+  # ============================================================================
+  # JOB 4: Quality Gates Summary
+  # ============================================================================
+  quality-gates:
+    name: ✅ Quality Gates Summary
+    runs-on: ubuntu-latest
+    needs: [lint, test, build]
+    if: always()
+
+    steps:
+      - name: 📊 Check all jobs passed
+        run: |
+          if [ "${{ needs.lint.result }}" != "success" ]; then
+            echo "❌ Linting failed"
+            exit 1
+          fi
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "❌ Tests failed"
+            exit 1
+          fi
+          if [ "${{ needs.build.result }}" != "success" ]; then
+            echo "❌ Build failed"
+            exit 1
+          fi
+          echo "✅ All quality gates passed!"
+
+      - name: 🎉 Success message
+        if: success()
+        run: |
+          echo "╔════════════════════════════════════════════════════════════╗"
+          echo "║                                                            ║"
+          echo "║   ✅  ALL QUALITY GATES PASSED  ✅                         ║"
+          echo "║                                                            ║"
+          echo "║   • Linting: ✅                                            ║"
+          echo "║   • Type Check: ✅                                         ║"
+          echo "║   • Tests: ✅                                              ║"
+          echo "║   • Build: ✅                                              ║"
+          echo "║                                                            ║"
+          echo "║   Ready to merge! 🚀                                       ║"
+          echo "║                                                            ║"
+          echo "╚════════════════════════════════════════════════════════════╝"
+
